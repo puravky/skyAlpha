@@ -1,6 +1,5 @@
 import os
 import requests
-from apify_client import ApifyClient
 from loguru import logger
 from dotenv import load_dotenv
 
@@ -27,6 +26,7 @@ def fetch_weather_apify(cities: dict = TARGET_CITIES) -> dict:
     if not token:
         raise ValueError("APIFY_API_TOKEN not set in .env")
 
+    from apify_client import ApifyClient
     client = ApifyClient(token)
     locations = [info["apify"] for info in cities.values()]
 
