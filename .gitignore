@@ -1,0 +1,30 @@
+# Environment
+.env
+
+# Misc
+skyaplha/
+.gradio/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+venv/
+
+# Results
+results/cycle_*.json
+results/agent.log
+results/agent.log.*
+results/paper_trades/
+!.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
