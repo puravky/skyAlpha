@@ -58,11 +58,12 @@ def _extract_json(raw: str) -> dict | None:
     if not raw or not raw.strip():
         return None
 
-    # Stripped of markdown fences if present
     cleaned = raw.strip()
+
+    # Strip markdown fences
     if cleaned.startswith("```"):
-        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
-        cleaned = re.sub(r"\s*```$", "", cleaned)
+        cleaned = re.sub(r"^```(?:json)?\s*\n?", "", cleaned)
+        cleaned = re.sub(r"\n?\s*```$", "", cleaned).strip()
 
     # Strategy 1: direct parse
     try:
@@ -82,19 +83,15 @@ def _extract_json(raw: str) -> dict | None:
 
         # Strategy 3: try to fix truncated JSON
         try:
-            fixed = candidate.rstrip(",")
-            fixed = fixed.rstrip(" \t\n\r")
-            # Add missing closing braces
+            fixed = candidate.rstrip(",").rstrip(" \t\n\r")
             open_braces = fixed.count("{")
             close_braces = fixed.count("}")
             if open_braces > close_braces:
                 fixed += "}" * (open_braces - close_braces)
-            # Add missing closing brackets
             open_brackets = fixed.count("[")
             close_brackets = fixed.count("]")
             if open_brackets > close_brackets:
                 fixed += "]" * (open_brackets - close_brackets)
-            # Ensure proper termination of string values
             fixed = re.sub(r',\s*("?\w+"?\s*:\s*"[^"]*)$', r'\1"', fixed)
             return json.loads(fixed)
         except (json.JSONDecodeError, ValueError):
@@ -139,7 +136,6 @@ Respond ONLY with valid JSON matching the specified schema.
             ],
             temperature=0.1,
             max_tokens=4000,
-            response_format={"type": "json_object"},
         )
 
         raw = response.choices[0].message.content
