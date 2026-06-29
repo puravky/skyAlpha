@@ -284,9 +284,9 @@ def launch_ui():
         with gr.Row(equal_height=False):
 
             with gr.Column(scale=1):
-                gr.Markdown(
+                gr.HTML(
                     f"""
-                    <div style='margin:0;'>
+                    <div style='margin:0; padding:0;'>
                         <span style='font-size:26px; font-weight:700; color:{SKYALPHA_BLUE};'>skyAlpha</span>
                         <span style='font-size:13px; color:#777; margin-left:12px;'>Multi-Agent Weather Prediction & Polymarket Trading System</span>
                     </div>
