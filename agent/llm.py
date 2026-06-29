@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-MODEL = os.getenv("MODEL", "mistralai/mistral-7b-instruct:free")
+MODEL = os.getenv("MODEL", "google/gemma-4-31b-it:free")
 
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
